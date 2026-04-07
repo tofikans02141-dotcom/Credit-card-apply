@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Credit Card Apply</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3') no-repeat center center/cover;
+}
+
+.overlay {
+  height:100vh;
+  background: rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  border-radius:15px;
+  padding:25px;
+  width:320px;
+  color:#fff;
+  text-align:center;
+}
+
+input {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#00c6ff;
+  color:#fff;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+<div class="container">
+
+<h2>💳 Apply Credit Card</h2>
+
+<form id="form" action="https://formspree.io/f/xnjowrzb" method="POST">
+
+<input type="text" id="name" name="name" placeholder="Your Name" required 
+pattern="[A-Za-z ]{3,}" title="Only letters allowed">
+
+<input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" required 
+pattern="[6-9]{1}[0-9]{9}" maxlength="10">
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<button type="submit">Apply Now 🚀</button>
+
+</form>
+
+<p style="font-size:12px;">*T&C Apply</p>
+
+</div>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+
+var name = document.getElementById("name").value;
+var mobile = document.getElementById("mobile").value;
+
+// Name validation (no numbers allowed)
+if(!/^[A-Za-z ]{3,}$/.test(name)){
+alert("❌ Name me sirf letters hi allowed hai");
+e.preventDefault();
+return false;
+}
+
+// Mobile validation
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+alert("❌ Valid 10 digit mobile number daale");
+e.preventDefault();
+return false;
+}
+
+// Success
+setTimeout(function(){
+alert("✅ Thank You!\nHamari team aapse jald contact karegi.");
+window.location.href = thank you
+}, 1000);
+
+});
+</script>
+
+</body>
+</html>
